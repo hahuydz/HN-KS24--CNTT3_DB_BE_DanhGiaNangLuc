@@ -4,7 +4,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * Định dạng lỗi chung của toàn bộ API. Mọi lỗi (4xx, 5xx) đều trả về đúng cấu trúc này.
+ * Định dạng lỗi chung của toàn bộ API. Mọi lỗi (4xx, 5xx) đều trả về đúng cấu
+ * trúc này.
  *
  * <pre>
  * {
@@ -17,7 +18,8 @@ import java.util.List;
  * }
  * </pre>
  *
- * details chỉ có phần tử khi lỗi kiểm tra dữ liệu (mỗi phần tử: field + message).
+ * details chỉ có phần tử khi lỗi kiểm tra dữ liệu (mỗi phần tử: field +
+ * message).
  */
 
 public record ApiError(
@@ -32,6 +34,6 @@ public record ApiError(
         return new ApiError(status, error, message, path, LocalDateTime.now(), details);
     }
 
-    public record FieldViolation(String field, String message) {}
-}
+    public record FieldViolation(String field, String message) {
+    }
 }
