@@ -1,0 +1,25 @@
+package vn.rikkei.cinemabox.common;
+
+import java.util.List;
+import org.springframework.data.domain.Page;
+
+/** Khung trả về cho danh sách có phân trang. */
+
+public record PageResponse<T>(
+        List<T> content,
+        int pageNumber,
+        int pageSize,
+        long totalElements,
+        int totalPages,
+        boolean last) {
+
+    public static <T> PageResponse<T> of(Page<T> page) {
+        return new PageResponse<>(
+                page.getContent(),
+                page.getNumber(),
+                page.getSize(),
+                page.getTotalElements(),
+                page.getTotalPages(),
+                page.isLast());
+    }
+}
